@@ -1,3 +1,4 @@
+import { DECEMBER_GUIDES } from "./december-guides";
 import { PRACTICAL_GUIDES } from "./practical-guides";
 import { NOVEMBER_GUIDES } from "./november-guides";
 import { CHRISTMAS_GUIDES } from "./christmas-guides";
@@ -25,6 +26,7 @@ export interface Guide {
 }
 
 export const GUIDES: Guide[] = [
+    ...DECEMBER_GUIDES,
     ...PRACTICAL_GUIDES,
     ...NOVEMBER_GUIDES,
     ...CHRISTMAS_GUIDES,

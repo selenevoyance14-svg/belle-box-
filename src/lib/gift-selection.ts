@@ -1,3 +1,4 @@
+import { DECEMBER_GIFTS } from "./december-gifts";
 /** Sélection manuelle : aucun produit importé ne devient un cadeau automatiquement. */
 export interface GiftSelection {
   asin: string;
@@ -27,6 +28,7 @@ function gift(asin: string, title: string, category: string, recipients: string[
   return { asin, title, category, recipients, interests, reason, caution, occasions: [...usual, ...extra], family };
 }
 export const GIFT_SELECTION: GiftSelection[] = [
+  ...DECEMBER_GIFTS,
   gift("B09CV3N4L5", "GuirLED — guirlande Hémisphère 24 boules", "deco", ["femme", "homme", "ado", "couple"], ["cocooning"], "Pour créer un coin lumineux dans un salon ou une chambre déjà aménagée.", "Vérifier la longueur, la prise USB et les couleurs choisies ; décoration à installer hors de portée des petits."),
   gift("B0F3X8BSRF", "Giftgarden — cadre A4", "deco", ["femme", "homme", "ado", "couple"], ["cocooning", "creatif"], "Pour offrir un dessin, une photo ou une affiche avec un cadre prêt à présenter.", "Format A4 : vérifier les dimensions de l’image et le système de fixation. Aspect bois, pas un cadre en bois massif."),
   gift("B0CHPM33B1", "Kangtaixin — lettre lumineuse A", "deco", ["femme", "homme", "ado", "couple"], ["cocooning"], "Une initiale lumineuse pour une personne dont le prénom commence par A.", "La référence sélectionnée est la lettre A. Vérifier le mode de commande et l’alimentation USB."),
