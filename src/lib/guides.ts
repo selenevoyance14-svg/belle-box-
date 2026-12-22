@@ -981,39 +981,36 @@ export const GUIDES: Guide[] = [
         title: "Secret Santa : des idées de cadeaux à moins de 25 €",
         metaTitle: "Secret Santa : des idées originales à moins de 25 € | Kado-Box",
         metaDescription: "Idées de cadeaux Secret Santa au bureau ou entre amis : des idées originales, fun ou utiles à moins de 25 €. Pour ne pas se louper avec un collègue.",
-        intro: "Le Secret Santa, c'est le casse-tête : il faut trouver un cadeau à moins de 25 € pour une personne qu'on connaît peu, sans tomber dans le gadget de mauvais goût. Voici des idées qui passent à tous les coups.",
+        intro: "Vous avez tiré au sort un collègue que vous croisez surtout à la machine à café. Pensez à ce qui se passera au déballage. Le cadeau sera-t-il ouvert devant toute l’équipe, utilisé à la pause ou emporté dans le train le soir même ?",
         publishedAt: "2026-05-20",
-        readingMinutes: 5,
+        updatedAt: "2026-12-22",
+        readingMinutes: 3,
         sections: [
             {
-                heading: "Les cadeaux gourmands : le pari le plus sûr",
+                heading: "Une seule question à poser à l’organisateur",
                 paragraphs: [
-                    "Une boîte de chocolats d'une vraie maison (Lindt grand cru, Jeff de Bruges, ou un chocolatier local), un coffret de thés Mariage Frères ou Dammann en petit format, un coffret de mignonnettes d'alcool (gin, rhum, whisky), un panier petit format épicerie fine.",
-                    "Pourquoi ça marche : tout le monde aime, ça se consomme, ça ne traîne pas dans un tiroir.",
+                    "Demandez si chacun garde son paquet ou si les cadeaux peuvent être échangés. Dans le premier cas, un détail observé au bureau suffit. Dans le second, évitez les initiales, les tailles et les références à une blague que seules deux personnes comprennent.",
                 ],
             },
             {
-                heading: "Détente et bien-être",
+                heading: "Trois enveloppes pour respecter le plafond",
                 paragraphs: [
-                    "Une bougie parfumée d'une marque correcte (Yankee Candle, Bougies La Française), un coffret de soins (crème mains + baume lèvres + savon), un masque de sommeil en soie, un coffret bain (bombe + huile).",
+                    "Avec une limite de 10 €, une carte écrite à la main et un bon pour une pause café à deux peuvent suffire. Vérifiez le prix des deux boissons avant de vous engager.",
+                    "À 15 €, si vous comptez 2 € pour la présentation, il reste 13 € pour l’objet, port compris. Avec un plafond de 25 €, un article à 19 € livré pour 5 € laisse seulement 1 € pour le paquet. Pensez à réutiliser une enveloppe ou du papier déjà disponible.",
                 ],
             },
             {
-                heading: "Pour le bureau (sans être cliché)",
+                heading: "CRACK LIST ou Flip 7 pour la pause ?",
                 paragraphs: [
-                    "Un mug isotherme de qualité, un carnet en cuir avec stylo, une lampe de bureau à pince, un repose-poignet ergonomique pour clavier, un cactus ou succulente dans un joli pot.",
+                    "Quand les collègues aiment chercher des mots et jouent facilement en français, CRACK LIST donne un prétexte pour lancer une partie ensemble. Si la recherche de vocabulaire risque de mettre quelqu’un à l’écart, Flip 7 repose davantage sur une décision simple, continuer à piocher ou s’arrêter.",
+                    "Vérifiez sur la boîte le nombre de joueurs nécessaire. Si les pauses se prennent en décalé, un jeu collectif risque de rester dans un tiroir. Une petite sélection de cartes postales illustrées de la ville conviendra mieux à un collègue qui en envoie régulièrement.",
                 ],
             },
             {
-                heading: "Drôle mais classe (à manier avec précaution)",
+                heading: "Un cadeau qui s’ouvre sans gêne",
                 paragraphs: [
-                    "Un kit cocktails (livre + accessoires), un coffret de bières du monde, un livre humour bien choisi (BD), une plante humoristique (cactus en forme rigolote). Évitez tout ce qui pourrait être ambigu ou maladroit en environnement pro.",
-                ],
-            },
-            {
-                heading: "À éviter absolument en Secret Santa pro",
-                paragraphs: [
-                    "Tout ce qui touche au physique (parfum, beauté en cosmétique personnelle, vêtement), les blagues à connotation sexuelle ou politique, le très bon marché qui paraît bâclé, l'objet inutile genre gadget de bureau gimmick. La règle d'or : « si ça met mal à l'aise dans 1 cas sur 20, on évite ».",
+                    "Évitez les allusions au corps, à la vie de couple ou aux habitudes de travail. Pour des gourmandises, gardez la liste des ingrédients accessible et tenez compte des restrictions connues. Dans le doute, choisissez une autre idée.",
+                    "Un mot suffit pour donner du sens au paquet. Par exemple, « Pour nos pauses du jeudi, dès qu’on arrive à réunir toute la table ! »",
                 ],
             },
         ],
@@ -1033,39 +1030,40 @@ export const GUIDES: Guide[] = [
         title: "Cadeaux de Noël à petit budget : des idées à moins de 20 €",
         metaTitle: "Cadeau Noël petit budget : des idées à moins de 20 €",
         metaDescription: "Des idées cadeaux de Noël à moins de 20 € pour la famille, les amis et les collègues : cadeaux utiles, gourmands et bien présentés.",
-        intro: "Un cadeau de Noël à petit budget peut faire vraiment plaisir s'il correspond à la personne. Voici des idées à moins de 20 € classées pour les femmes, les hommes, les ados, les enfants et les collègues, avec des conseils pour éviter l'effet cadeau choisi à la dernière minute.",
+        intro: "Avec 20 € par personne, le piège est de choisir un objet qui demande un deuxième achat. Avant de commander, imaginez les dix premières minutes après le déballage. La personne peut-elle commencer avec ce qui est dans la boîte ?",
         publishedAt: "2026-08-29",
-        readingMinutes: 6,
+        updatedAt: "2026-12-22",
+        readingMinutes: 3,
         occasionSlug: "noel",
         sections: [
             {
-                heading: "Pour les femmes : moins de 20 €",
+                heading: "Calculer le vrai prix du paquet",
                 paragraphs: [
-                    "Une bougie joliment présentée, un coffret de thé Dammann ou Kusmi, un bijou minimaliste en métal argenté, un livre de poche d'une autrice qu'elle aime ou un mug accompagné d'un sachet de chocolat chaud de qualité.",
+                    "Pour rester sous 20 €, retirez d’abord les frais prévisibles. Avec 3,90 € de livraison et 1 € de papier, le prix maximal de l’article est de 15,09 €. En retrait gratuit avec un emballage réutilisé, vous pouvez aller jusqu’à 19,99 €. Les prix du marchand peuvent changer entre la sélection et la commande.",
                 ],
             },
             {
-                heading: "Pour les hommes : moins de 20 €",
+                heading: "Pour un enfant qui rentre en train",
                 paragraphs: [
-                    "Un coffret de bières artisanales, un porte-clés en cuir véritable, une paire de chaussettes de marque, une BD ou un manga d'une série qu'il suit, ou encore un mug isotherme.",
+                    "Un Magneti’Book Janod permet de composer des animaux à partir de pièces à ranger dans le coffret. Avant de choisir, vérifiez l’âge indiqué sur la boîte et si un adulte peut aider à récupérer les pièces. Pour un trajet avec plusieurs changements, un carnet de dessin et quelques crayons seront plus faciles à remballer.",
                 ],
             },
             {
-                heading: "Pour les enfants : moins de 20 €",
+                heading: "Pour une personne qui aime construire",
                 paragraphs: [
-                    "Un livre album, un puzzle 100-500 pièces (selon l'âge), un set créatif Djeco, un petit jeu de société, une boîte de Kapla petit format, une figurine Schleich.",
+                    "L’orchidée miniature LEGO Botanicals s’adresse à un adulte qui prendra plaisir au montage et dispose ensuite d’une place pour la présenter. Mesurez la profondeur de l’étagère et comparez-la aux dimensions du modèle terminé. Si le montage plaît davantage que la décoration, pensez à une activité que vous pourrez défaire ensemble.",
                 ],
             },
             {
-                heading: "Pour les ados : moins de 20 €",
+                heading: "Pour un puzzle à partager après le repas",
                 paragraphs: [
-                    "Une carte cadeau Steam, PlayStation ou Spotify (10 à 15 €), des chouchous et accessoires pour cheveux, des chaussettes à motifs amusants, un livre popularisé sur TikTok, un manga ou une coque de téléphone originale.",
+                    "Le puzzle Educa de l’Acropole compte 1 000 pièces. Comparez les dimensions du puzzle terminé à la surface disponible, en réservant aussi une zone de tri. Si la table doit être débarrassée le soir même, choisissez un format plus court ou glissez dans le paquet une invitation à venir le commencer chez vous.",
                 ],
             },
             {
-                heading: "L'astuce qui change tout : l'emballage",
+                heading: "Quatre proches et 60 € en tout",
                 paragraphs: [
-                    "À ce budget, c'est l'emballage qui distingue le cadeau impersonnel du cadeau attentionné. Papier kraft, ficelle, branche de sapin ou bâton de cannelle : effet maximal, coût minimal. Ajoutez une carte manuscrite et le cadeau prendra une tout autre dimension.",
+                    "Réservez 6 € aux frais communs. Vous pouvez consacrer 18 € à un premier cadeau et 12 € à chacun des trois autres. Inscrivez chaque coût réel au fur et à mesure. Si le premier passe à 19,50 €, les trois autres disposent encore de 11,50 € chacun.",
                 ],
             },
         ],
