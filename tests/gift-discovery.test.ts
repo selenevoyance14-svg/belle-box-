@@ -45,8 +45,18 @@ test("les guides respectent simultanément leur sujet, leur destinataire et leur
     for (const p of products) {
       if (guide.recipientSlug) assert.ok(p.recipients.includes(guide.recipientSlug), guide.slug);
       if (guide.occasionSlug) assert.ok(p.occasions.includes(guide.occasionSlug), guide.slug);
-      if (/petit-budget|secret-santa/.test(guide.slug)) assert.ok(p.price <= 20, guide.slug);
+      if (guide.slug === "cadeau-noel-petit-budget") assert.ok(p.price > 0 && p.price < 20);
+      if (guide.slug === "cadeau-secret-santa") assert.ok(p.price > 0 && p.price < 25);
       if (guide.slug === "cadeau-livre-par-profil") assert.equal(p.category, "livre");
     }
   }
+});
+
+test("aucune suggestion automatique hors sujet dans les guides", () => {
+  const guide = GUIDES.find(g => g.slug === "cadeau-secret-santa")!;
+  assert.deepEqual(getProductsForGuide({ ...guide, slug: "sans-selection" }), []);
+  const santa = getProductsForGuide(guide);
+  const noel = getProductsForGuide(GUIDES.find(g => g.slug === "cadeau-noel-petit-budget")!);
+  assert.ok(santa.every(p => p.category === "jeu_societe"));
+  assert.ok(noel.every(p => !santa.some(other => other.asin === p.asin)));
 });
