@@ -25,7 +25,7 @@ export interface Guide {
     faq?: Array<{ q: string; a: string }>;
 }
 
-export const GUIDES: Guide[] = [
+const baseGuides: Guide[] = [
     ...DECEMBER_GUIDES,
     ...PRACTICAL_GUIDES,
     ...NOVEMBER_GUIDES,
@@ -366,7 +366,7 @@ export const GUIDES: Guide[] = [
                 ],
             },
             {
-                heading: "Expérience à deux : ce qui fonctionne à tous les coups",
+                heading: "Comment choisir une expérience à deux",
                 paragraphs: [
                     "Une box restaurant gastronomique, un cours de cuisine en duo, une dégustation, un week-end hors saison : le cadeau-expérience reste le plus marquant à la Saint-Valentin. À partir de 80-100 € pour quelque chose de qualité.",
                 ],
@@ -1803,6 +1803,302 @@ export const GUIDES: Guide[] = [
         ],
     },
 ];
+
+const situations: Record<string, GuideSection> = {
+    "cadeau-enfant-fabriquer-stylos": {
+        heading: "Un atelier pour quatre enfants",
+        paragraphs: ["Comptez les corps de stylos et les recharges avant de compter les décorations. Un coffret de six stylos pour quatre enfants permet à chacun de repartir avec une création. Pour éviter de répartir les deux restants au hasard, proposez de fabriquer ensemble deux cadeaux pour la classe."],
+    },
+    "offrir-la-femme-de-menage-se-marie": {
+        heading: "Le doute entre deux éditions",
+        paragraphs: ["Demandez une photo de la pile de livres, tranche visible. Si la personne lit aussi en numérique, vérifiez avec elle les titres déjà téléchargés. Pour garder la surprise, demandez-lui quel épisode lui manque plutôt que de citer le mariage dans votre message."],
+    },
+    "cadeau-roman-decouverte-litteraire": {
+        heading: "Une librairie, deux romans et cinq minutes",
+        paragraphs: ["Lisez les premières lignes à voix haute. Lequel des deux livres ressemble le plus à la façon dont votre proche raconte une histoire ? Pour quelqu’un qui lit par petites pauses, regardez aussi où se termine le premier chapitre. Une prose agréable peut compter davantage que le sujet annoncé."],
+    },
+    "cadeau-bandes-resistance-tissu": {
+        heading: "Reproduire le format d’une boucle",
+        paragraphs: ["Si votre proche aime sa bande actuelle, demandez sa largeur et sa longueur posée à plat, sans tension. Une boucle qui mesure 35 cm à plat fait environ 70 cm de tour. Vérifiez quelle mesure utilise le vendeur avant de comparer deux fiches."],
+    },
+    "cadeau-sport-compact-sac": {
+        heading: "Le test de la poche de sac",
+        paragraphs: ["Découpez un rectangle aux dimensions de la pochette du kit. Essayez de le glisser dans la poche prévue avec la gourde déjà en place. Si la fermeture force, privilégiez un seul accessoire demandé et une pochette lavable plutôt qu’un lot encombrant."],
+    },
+    "cadeau-accessoire-salle-poulie": {
+        heading: "Ce que la salle fournit déjà",
+        paragraphs: ["Posez une question précise à l’accueil avant l’achat. « Vos abonnés peuvent-ils apporter une sangle personnelle et quel système d’attache acceptez-vous ? » Si le prêt est déjà compris et que la personne en est satisfaite, gardez le budget pour un accessoire qu’elle attend."],
+    },
+    "cadeau-fitness-comparer-elastiques": {
+        heading: "Trois ou cinq bandes pour le même prix ?",
+        paragraphs: ["Sur un lot à 15 €, trois bandes réellement utilisées reviennent à 5 € chacune. Sur un lot de cinq au même prix dont seules deux conviennent, le coût par bande utile monte à 7,50 €. Demandez quels niveaux servent déjà et comparez les résistances annoncées pour un même allongement."],
+    },
+    "cadeau-ecran-gaming-bureau": {
+        heading: "Simuler le pied de l’écran",
+        paragraphs: ["Sur un bureau de 60 cm de profondeur, un pied avançant de 24 cm et un clavier de 18 cm laissent 18 cm pour les poignets et les câbles. Reproduisez les deux empreintes avec du papier puis ajoutez la souris. Cette simulation révèle les conflits que la diagonale de l’écran ne montre pas."],
+    },
+    "cadeau-ssd-interne-compatibilite": {
+        heading: "Ajouter un disque ou remplacer le seul existant ?",
+        paragraphs: ["Demandez le nombre d’emplacements libres, pas seulement la capacité actuelle. Si un ordinateur possède un seul emplacement occupé par 512 Go, le remplacement par 1 To apporte environ 488 Go supplémentaires en capacité commerciale. Prévoyez avec son propriétaire la sauvegarde et la migration avant toute intervention."],
+    },
+    "cadeau-carte-microsd-appareil": {
+        heading: "Combien de séquences peut-on conserver ?",
+        paragraphs: ["Prenez un exemple filmé avec l’appareil et les réglages habituels. Si cinq minutes occupent 2 Go, une heure demandera environ 24 Go. Gardez une marge pour les photos et les variations de débit. Vérifiez ensuite dans la notice la capacité acceptée et la classe d’écriture demandée."],
+    },
+    "cadeau-photos-sans-abonnement": {
+        heading: "Préparer une clé que l’on peut ouvrir tout de suite",
+        paragraphs: ["Créez un dossier « À regarder ensemble » avec dix photos numérotées puis rangez les autres par année. Essayez la clé sur le type d’appareil du destinataire, avec son accord. Si la télévision lit mal les fichiers, un tirage de la photo principale permet de profiter du cadeau le jour même."],
+    },
+    "cadeau-guitariste-debutant-accessoires": {
+        heading: "La répétition a lieu dans un appartement",
+        paragraphs: ["Demandez au guitariste de montrer la sortie casque de son matériel. Si elle manque, un casque seul ne résout pas la question du volume. Pour une pédale, ajoutez au budget les câbles et l’alimentation recommandée lorsque ces éléments sont absents du coffret."],
+    },
+    "cadeau-soiree-jeux-sans-telephone": {
+        heading: "Un seul téléphone pour toute la table",
+        paragraphs: ["Si le jeu utilise une application musicale, désignez la personne qui apportera son téléphone et essayez une manche avant l’arrivée des invités. En cas de réseau incertain, glissez aussi un paquet de cartes dans le sac. Pour une soirée vraiment déconnectée, choisissez directement une mécanique sur papier."],
+    },
+    "cadeau-travail-bureau-accessoires-utiles": {
+        heading: "Un bureau partagé deux jours par semaine",
+        paragraphs: ["Faites la liste de ce que la personne remet dans son sac le soir. Si elle transporte déjà une souris, un tapis souple qui se roule peut être plus utile qu’un second modèle. Pour un équipement qui reste sur place, vérifiez qu’elle dispose d’un casier personnel."],
+    },
+    "cadeau-coin-lecture": {
+        heading: "Quand la table de chevet est minuscule",
+        paragraphs: ["Posez un livre ouvert et un verre d’eau à l’endroit habituel. Si toute la surface est prise, mesurez l’épaisseur du rebord où une lampe à pince pourrait tenir. Si aucun support ne convient, offrez le prochain livre attendu avec un marque-page personnel."],
+    },
+    "cadeau-gamer-petit-bureau": {
+        heading: "Une souris qui heurte le clavier",
+        paragraphs: ["Tracez au crayon le contour du clavier et demandez au joueur de balayer le tapis comme en partie. Si la souris bute sur le pavé numérique, un tapis plus large ne résoudra rien. Avant de choisir un clavier compact, vérifiez que le pavé ne sert pas aussi à ses travaux quotidiens."],
+    },
+    "cadeau-collectionneur-cartes": {
+        heading: "Dimensionner un classeur pour la série suivante",
+        paragraphs: ["Pour 180 cartes et 36 nouvelles attendues, comptez 216 emplacements. À neuf cartes par face, il en faut 24. Vérifiez si le fabricant compte les feuilles ou les faces et mesurez une carte avec sa protection. Les doubles destinés aux échanges peuvent rester dans une boîte séparée."],
+    },
+    "cadeau-photo-souvenir": {
+        heading: "Pourquoi une photo 10 × 15 ne remplit pas un A4",
+        paragraphs: ["Un tirage 10 × 15 cm centré sur une feuille A4 laisse 5,5 cm de chaque côté et 7,35 cm en haut et en bas. Utilisez cette marge pour écrire le lieu et la date. Pour remplir tout le cadre, prévisualisez le recadrage avant de commander le tirage."],
+    },
+    "cadeau-terrasse-balcon": {
+        heading: "Mesurer le balcon porte ouverte",
+        paragraphs: ["Tracez l’ouverture de la porte et la place occupée par une chaise reculée. Une jardinière qui tient sur le plan peut empêcher de sortir. Pour une guirlande, suivez le trajet réel du câble avec une ficelle et vérifiez que le modèle convient à un usage extérieur."],
+    },
+    "cadeau-initiale-lumineuse": {
+        heading: "Une initiale pour une chambre partagée",
+        paragraphs: ["Si les deux enfants portent des prénoms commençant par la même lettre, demandez à chacun de choisir une couleur ou un motif. Vérifiez le côté où se trouve l’interrupteur. Une lettre destinée à une étagère haute devient vite pénible à allumer si le bouton se trouve au dos."],
+    },
+    "cadeau-linge-lit": {
+        heading: "Le piège des deux oreillers",
+        paragraphs: ["Deux taies carrées de 65 × 65 cm et deux taies rectangulaires de 50 × 70 cm peuvent accompagner la même taille de lit. Demandez une photo des étiquettes des oreillers et de la couette. Si seule la dimension du matelas est connue, attendez avant de commander une parure."],
+    },
+    "cadeau-corde-sauter": {
+        heading: "Une corde pour deux utilisateurs",
+        paragraphs: ["Si deux personnes comptent se la partager, regardez comment se règle la longueur. Un modèle à recouper ne permettra pas de récupérer la partie supprimée. Cherchez un réglage réversible et demandez si le surplus peut se ranger dans les poignées."],
+    },
+    "cadeau-roman-suspense": {
+        heading: "Un indice de lecture sans dévoiler la fin",
+        paragraphs: ["Demandez quel thriller votre proche a abandonné et pourquoi. « Trop de personnages » oriente vers un récit resserré. « Je voyais venir la fin » invite à chercher une narration à plusieurs points de vue. Sur la carte, indiquez ce qui a guidé le choix sans annoncer de retournement."],
+    },
+    "cadeau-deux-romans": {
+        heading: "Un duo qui laisse le choix",
+        paragraphs: ["Emballez les livres séparément. Écrivez sur le premier « Pour le trajet » et sur le second « Pour un dimanche au calme ». Si les deux récits dépendent du même tome précédent, remplacez-en un par un roman indépendant que la personne pourra ouvrir immédiatement."],
+    },
+    "cadeau-roman-mot-personnel": {
+        heading: "Un mot à glisser sans écrire sur le livre",
+        paragraphs: ["Découpez une bande de papier et inscrivez un souvenir au recto. Au verso, proposez un rendez-vous de lecture. « Ce village m’a rappelé notre détour sous la pluie. Quand tu auras fini, on en parle devant un chocolat ? » Le marque-page restera même si le livre circule."],
+    },
+    "cadeau-creatif-sans-ecran-adulte": {
+        heading: "Un atelier sur une table de cuisine",
+        paragraphs: ["Demandez si la table doit être libérée chaque soir. Pour une peinture à terminer en plusieurs fois, prévoyez un plateau rigide qui passe dans une étagère. Si aucun rangement horizontal n’est disponible, un petit modèle en briques se déplace plus facilement entre deux séances."],
+    },
+    "cadeau-soiree-jeux-deux": {
+        heading: "La règle à deux tient-elle sur une page ?",
+        paragraphs: ["Regardez la section réservée au duo. Si elle impose de gérer un joueur fictif, demandez-vous si les destinataires aimeront aussi jouer ce troisième rôle. Pour deux débutants qui disposent de vingt minutes, une partie courte sans gestion supplémentaire sera plus facile à relancer."],
+    },
+    "cadeau-petit-appartement": {
+        heading: "Le cadeau une fois déballé",
+        paragraphs: ["Une boîte de construction plate peut devenir un objet de 35 cm de haut. Mesurez la hauteur libre entre deux étagères et gardez un peu de jeu pour saisir le modèle. S’il ne rentre nulle part, choisissez une activité qui se range dans sa boîte une fois terminée."],
+    },
+    "cadeau-hote-repas": {
+        heading: "Après un dîner où tout était prévu",
+        paragraphs: ["Le lendemain, envoyez une photo de la table avec un mot sur le plat qui vous a marqué. Pour prolonger l’invitation, proposez deux dates où vous cuisinerez à votre tour. Si vous apportez un produit le soir même, précisez qu’il peut être gardé pour plus tard."],
+    },
+    "organiser-budget-cadeaux-noel": {
+        heading: "Un budget de 180 € pour huit paquets",
+        paragraphs: ["Retirez 12 € de livraison et 8 € d’emballage. Sur les 160 € restants, réservez 30 € à chacun des deux cadeaux communs. Les six autres disposent de 100 €, soit quatre enveloppes de 17 € et deux de 16 €. Notez les contributions reçues séparément pour éviter de les compter deux fois."],
+    },
+    "cadeau-noel-sans-ecran": {
+        heading: "Le défi du réveillon sans connexion",
+        paragraphs: ["Ouvrez la notice et repérez chaque étape qui réclame un écran. Un tutoriel facultatif gêne peu si le livret papier suffit. Une application indispensable au lancement change la soirée. Pour occuper plusieurs générations, répartissez les rôles entre lecture des règles, distribution et première démonstration."],
+    },
+    "cadeau-noel-derniere-minute": {
+        heading: "Le retrait prévu avant le départ",
+        paragraphs: ["Vous partez à 17 h et le détour en magasin prend 40 minutes. Avec 20 minutes de marge, fixez votre décision à 16 h. Sans confirmation de mise à disposition à cette heure, passez à une invitation manuscrite qui précise l’activité, la date et ce que vous prenez en charge."],
+    },
+    "cadeau-lego-a-construire": {
+        heading: "Une voiture, un bouquet ou un monument ?",
+        paragraphs: ["Dessinez l’empreinte au sol du modèle terminé. Une voiture demande de la longueur, un bouquet de la hauteur et un monument une surface stable. Pour un amateur de cinéma, vérifiez aussi la version exacte du véhicule en regardant avec lui une photo de sa scène préférée."],
+    },
+    "cadeau-nintendo-switch-jeux-accessoires": {
+        heading: "Offrir un jeu à deux foyers",
+        paragraphs: ["Deux enfants veulent jouer ensemble chacun chez soi. Vérifiez sur la fiche du jeu la différence entre coopération sur un écran, réseau local et jeu en ligne. Comptez les exemplaires et les éventuels abonnements nécessaires avant de partager le coût entre les familles."],
+    },
+    "cadeaux-jeux-imagination-enfant": {
+        heading: "Un scénario à glisser dans le paquet",
+        paragraphs: ["Préparez trois cartes avec un lieu, un personnage et un problème. Exemple à tirer au hasard, une gare, un renard et une valise qui chante. L’enfant peut construire le décor ou dessiner la suite. Cette petite règle permet de réutiliser les figurines qu’il possède déjà."],
+    },
+    "cadeau-musique-ecoute-guitare-karaoke": {
+        heading: "Une surprise musicale sans se tromper de matériel",
+        paragraphs: ["Posez une seule question sur le dernier morceau écouté. La personne voulait-elle entendre les détails du mixage, retrouver un son de guitare ou chanter avec des amis ? La réponse oriente vers un casque, un effet ou un micro. Demandez ensuite sur quel appareil elle compte le brancher."],
+    },
+    "cadeaux-utiles-voyage-week-end": {
+        heading: "Un week-end avec un seul sac",
+        paragraphs: ["Demandez ce qui a manqué pendant le dernier trajet. Si le téléphone était à plat avant l’arrivée, vérifiez le câble déjà emporté. Si la difficulté concernait le poids du retour, un pèse-bagage peut être partagé par tout le groupe. Inutile de prévoir un exemplaire par voyageur."],
+    },
+    "quel-freida-mcfadden-offrir": {
+        heading: "Reconstituer une bibliothèque sans révéler le cadeau",
+        paragraphs: ["Sur une feuille, faites trois colonnes pour les livres lus, achetés et empruntés. Un tome absent de l’étagère peut déjà avoir été rendu à la bibliothèque. Si la série est complète, demandez si la personne souhaite retrouver ces personnages ou découvrir une intrigue indépendante de la même autrice."],
+    },
+    "idees-cadeaux-fete-des-meres-2026": {
+        heading: "Un dimanche à organiser de bout en bout",
+        paragraphs: ["Si votre mère parle souvent du jardin où vous alliez enfant, préparez un itinéraire avec un point de rendez-vous, une pause et une solution en cas de pluie. Ajoutez une photo ancienne à l’invitation. Le cadeau comprend aussi les réservations et le trajet que vous organisez."],
+    },
+    "idees-cadeaux-fete-des-peres-2026": {
+        heading: "Le cadeau qui termine un projet",
+        paragraphs: ["Repérez un chantier laissé en attente et demandez ce qui manque. S’il dispose déjà des outils pour monter une étagère mais attend une deuxième paire de mains, proposez un samedi précis. Prenez les mesures ensemble avant tout achat de matériel."],
+    },
+    "idees-cadeaux-anniversaire-femme": {
+        heading: "Transformer une envie en sortie réalisable",
+        paragraphs: ["Elle évoque un atelier de poterie mais travaille le samedi. Avant d’acheter un bon, consultez les créneaux du soir et vérifiez si une seconde visite est prévue pour récupérer la pièce. Incluez le trajet et cette visite dans votre proposition."],
+    },
+    "idees-cadeaux-noel-2026": {
+        heading: "Une liste familiale sans doublons",
+        paragraphs: ["Confiez à une personne la liste des cadeaux déjà réservés. Pour chaque console, inscrivez le modèle et les jeux possédés. Pour les livres, notez le titre et le tome. Deux personnes qui visent le même cadeau peuvent ainsi se regrouper avant de payer."],
+    },
+    "cadeau-saint-valentin-femme": {
+        heading: "Une soirée avec une heure devant soi",
+        paragraphs: ["Choisissez trois photos d’une sortie et préparez une enveloppe par souvenir. Dans la dernière, glissez une invitation à retourner sur place. Si les horaires sont compliqués, prévoyez un premier moment à la maison avec la musique de cette journée."],
+    },
+    "cadeau-saint-valentin-homme": {
+        heading: "Un rendez-vous autour de sa playlist",
+        paragraphs: ["Demandez-lui trois morceaux qui lui rappellent votre rencontre. Préparez trois cartes où vous racontez votre souvenir de chacun. Pour offrir aussi des écouteurs, vérifiez le type de connexion du téléphone et s’il préfère garder les oreilles libres pendant ses déplacements."],
+    },
+    "cadeau-anniversaire-homme": {
+        heading: "Une surprise pour quelqu’un qui choisit son équipement",
+        paragraphs: ["Pour un passionné de musique, réservez une écoute en magasin avec un plafond convenu. Glissez dans la carte deux titres qu’il connaît très bien pour comparer les casques. Laissez-lui la possibilité de repartir sans achat si aucun modèle ne lui convient."],
+    },
+    "cadeau-grand-mere": {
+        heading: "Un album que l’on feuillette à deux",
+        paragraphs: ["Préparez six photos et laissez une page libre après chacune. Au premier goûter, demandez à votre grand-mère qui était derrière l’appareil et ce qui s’est passé ensuite. Avec son accord, inscrivez ses réponses dans l’album et faites une copie pour les autres proches."],
+    },
+    "cadeau-grand-pere": {
+        heading: "Une carte de ses lieux préférés",
+        paragraphs: ["Imprimez un plan du quartier de son enfance et marquez trois adresses qu’il évoque souvent. Glissez un calque dans le cadre pour qu’il puisse ajouter ses propres repères. Si vous habitez loin, envoyez une copie du plan avant de l’appeler pour suivre ensemble le trajet."],
+    },
+    "cadeau-ado-fille": {
+        heading: "Une déco qui lui laisse la main",
+        paragraphs: ["Demandez une photo de l’étagère à aménager et proposez deux ambiances. Si elle partage sa chambre, choisissez un élément qu’elle peut déplacer et éteindre depuis son lit. Gardez le justificatif pour qu’elle puisse changer de couleur."],
+    },
+    "cadeau-ado-garcon": {
+        heading: "Avant de compléter son installation de jeu",
+        paragraphs: ["Demandez sur quelle machine il joue avec ses amis et quel accessoire il emprunte le plus souvent. Une deuxième manette sert pour les parties locales. S’il joue surtout à distance, vérifiez plutôt ce qu’il utilise pour communiquer et ce qui le gêne dans son casque actuel."],
+    },
+    "cadeau-enfant-3-6-ans": {
+        heading: "Un jeu pour deux âges différents",
+        paragraphs: ["Pour des enfants de trois et six ans, commencez par vérifier que le matériel convient au plus jeune. Avec des animaux à assembler, le petit peut retrouver les paires et le grand inventer un animal puis le décrire pour le faire deviner. Chacun a son propre rôle."],
+    },
+    "cadeau-enfant-7-10-ans": {
+        heading: "Un projet à montrer le lendemain",
+        paragraphs: ["Pour un enfant qui aime expliquer ses découvertes, ajoutez au coffret créatif trois fiches à compléter. Il pourra y raconter son premier essai, la difficulté rencontrée et sa solution. S’il préfère jouer en groupe, prévoyez assez de matériel pour un camarade."],
+    },
+    "cadeau-naissance": {
+        heading: "Quand les parents reçoivent déjà beaucoup de colis",
+        paragraphs: ["Proposez deux choix précis, un dîner livré le soir de leur retour ou un cadeau qu’ils choisiront dans trois mois. Pour le dîner, demandez leurs préférences et l’heure de dépôt. Pour le second choix, notez vous-même la date de rappel."],
+    },
+    "cadeau-couple": {
+        heading: "Un cadeau pour deux emplois du temps",
+        paragraphs: ["Si le couple n’a qu’une soirée commune par semaine, comparez le temps de préparation, de jeu et de rangement. Une activité de 45 minutes qui réclame 20 minutes d’installation dépasse déjà une heure. Pour un projet long, offrez aussi une boîte où conserver les étapes en cours."],
+    },
+    "cadeau-anniversaire-mariage": {
+        heading: "Remonter le fil des anniversaires",
+        paragraphs: ["Choisissez une photo de la première année et une du même lieu aujourd’hui. Présentez-les côte à côte et laissez une place pour la prochaine visite. En famille, demandez à chacun une phrase datée afin de composer une chronologie courte que le couple pourra compléter."],
+    },
+    "cadeau-cremaillere": {
+        heading: "Le premier soir dans le logement",
+        paragraphs: ["Demandez si la cuisine est déjà équipée. Si les casseroles sont encore en carton, proposez un repas prêt à partager et apportez de quoi servir. Pour un cadeau durable, attendez que les meubles soient placés avant de choisir la taille d’une lampe ou d’une plante."],
+    },
+    "cadeau-secret-santa": {
+        heading: "Un échange de paquets sans destinataire connu",
+        paragraphs: ["Dans une équipe de douze où chacun peut échanger son paquet, évitez de choisir un jeu uniquement parce qu’il plaît à votre voisin de bureau. Vérifiez combien de collègues prennent la pause ensemble. Si vous êtes habituellement trois, lisez d’abord la configuration à trois joueurs."],
+    },
+    "cadeau-noel-petit-budget": {
+        heading: "Trois cadeaux à expédier séparément",
+        paragraphs: ["Pour trois proches à trois adresses, comptez trois fois les frais de port. À 4 € par envoi sur un total de 54 €, il reste 42 € pour les articles, soit 14 € par personne. Si deux proches passent le réveillon ensemble, demandez si un colis commun est possible."],
+    },
+    "cadeau-gourmand": {
+        heading: "Comparer deux coffrets de thé",
+        paragraphs: ["Un coffret à 18 € contient six sachets de 10 g. Il revient à 30 € les 100 g. Une boîte de 100 g à 21 € est plus économique au poids. Choisissez la première pour explorer plusieurs parfums et la seconde si vous connaissez déjà le mélange préféré."],
+    },
+    "cadeau-beaute-femme": {
+        heading: "Retrouver la bonne variante",
+        paragraphs: ["Pour racheter un soin apprécié, demandez une photo de face et une du dessous du flacon. Relevez la gamme, la texture et la référence de teinte éventuelle. Si le coffret ajoute deux miniatures que la personne n’utilise jamais, comparez son prix au produit seul dans le même format."],
+    },
+    "cadeau-tech-utile": {
+        heading: "Le coût du câble oublié",
+        paragraphs: ["Un accessoire à 32 € qui exige un adaptateur à 12 € coûte 44 € une fois utilisable. Un modèle à 39 € livré avec la bonne connectique économise 5 €. Vérifiez que le câble fourni assure bien la fonction attendue, notamment le transfert de données."],
+    },
+    "cadeau-livre-par-profil": {
+        heading: "Trouver un livre à partir d’un abandon",
+        paragraphs: ["Demandez à quel moment la personne a reposé son dernier livre. Si elle s’est perdue dans les changements d’époque, cherchez une narration chronologique. Si elle regrette surtout les longueurs, feuilletez un recueil dont chaque nouvelle peut se lire dans le train."],
+    },
+    "cadeau-noel-femme": {
+        heading: "Une activité pour la semaine entre les fêtes",
+        paragraphs: ["Si elle aime créer mais reçoit toute la famille, offrez un kit avec une proposition de date après le départ des invités. Regardez la place nécessaire pour laisser sécher ou exposer la création. Une boîte qui se referme facilement permet de fractionner l’activité."],
+    },
+    "cadeau-noel-homme": {
+        heading: "Le cadeau qui tient dans le bagage retour",
+        paragraphs: ["Demandez quel sac il emporte pour les fêtes. Pour un casque, mesurez l’étui fermé et incluez les accessoires. Si la place manque, faites livrer avec son accord chez lui et glissez dans le paquet une playlist à écouter dès le trajet retour."],
+    },
+    "cadeau-meilleure-amie": {
+        heading: "Une boîte à ouvrir à distance",
+        paragraphs: ["Préparez deux enveloppes identiques, une pour chacune. Glissez-y une photo de votre dernière escapade et trois propositions pour la suivante. Ouvrez-les ensemble en appel et choisissez une date avant de raccrocher. Le projet peut rester aussi simple qu’une balade à mi-chemin."],
+    },
+    "cadeau-anniversaire-femme-40-ans": {
+        heading: "Quarante ans en quatre voix",
+        paragraphs: ["Demandez à quatre proches de raconter chacun un souvenir en moins d’une minute. Assemblez les messages dans l’ordre des rencontres et joignez une transcription manuscrite. Demandez son accord avant toute diffusion pendant la soirée, surtout si les souvenirs sont intimes."],
+    },
+    "cadeau-anniversaire-homme-50-ans": {
+        heading: "Une cagnotte pour une première expérience",
+        paragraphs: ["Avec six participants à 25 €, la cagnotte atteint 150 €. Pour une visite à deux à 60 € par personne, il reste 30 € de transport. Contrôlez les dates disponibles avec l’accompagnant avant de réserver et confiez les billets à une seule personne."],
+    },
+    "cadeau-collegue-depart": {
+        heading: "Un souvenir auquel les collègues à distance participent",
+        paragraphs: ["Envoyez la même consigne à chaque participant, raconter en deux phrases une chose apprise grâce au collègue. Fixez la collecte trois jours avant le départ. Imprimez le recueil et remettez aussi un fichier qu’il pourra garder après la fermeture de son compte professionnel."],
+    },
+    "cadeau-femme-qui-a-tout": {
+        heading: "Faire revivre une habitude disparue",
+        paragraphs: ["Recherchez dans vos souvenirs une activité qu’elle a laissée de côté faute de temps. Pour un ancien rituel de cinéma, choisissez deux séances et prenez en charge l’organisation. Gardez une option à domicile si elle préfère une soirée tranquille."],
+    },
+    "cadeau-homme-qui-a-tout": {
+        heading: "Une réparation qu’il veut vraiment",
+        paragraphs: ["S’il tient à une vieille sacoche, proposez de financer la remise en état et demandez un devis avec lui. Convenez des éléments à conserver, comme une patine ou une boucle d’origine. Attendez son accord avant de confier l’objet à l’artisan."],
+    },
+    "cadeau-ado-fille-15-ans": {
+        heading: "Un choix à deux avec une part de surprise",
+        paragraphs: ["Demandez-lui de choisir la catégorie et de vous envoyer deux exemples dans le budget. Pour une lampe, laissez-la préciser la couleur et l’endroit prévu. Gardez pour le jour de la fête une petite surprise, comme une photo imprimée de sa sortie préférée."],
+    },
+    "cadeau-fiancailles": {
+        heading: "Un souvenir à conserver jusqu’au mariage",
+        paragraphs: ["Offrez deux cartes et deux enveloppes. Chacun peut écrire en privé un souvenir du jour des fiançailles et une envie pour la suite. Laissez au couple le choix de la date d’ouverture. Cette attention fonctionne aussi quand aucune date de cérémonie n’est encore fixée."],
+    },
+};
+
+export const GUIDES: Guide[] = baseGuides.map(guide => {
+    const scenario = situations[guide.slug];
+    if (!scenario) return guide;
+    const sections = [scenario, ...guide.sections];
+    const words = [guide.intro, ...sections.flatMap(s => [s.heading, ...s.paragraphs]),
+        ...(guide.faq ?? []).flatMap(item => [item.q, item.a])].join(" ").trim().split(/\s+/).length;
+    return { ...guide, sections, updatedAt: "2026-12-22", readingMinutes: Math.ceil(words / 200) };
+});
 
 export function getGuideBySlug(slug: string): Guide | undefined {
     return GUIDES.find((g) => g.slug === slug);
